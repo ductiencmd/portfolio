@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio – Kỹ Năng Số</title>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0f0e0d;
+    --paper: #faf8f4;
+    --cream: #f0ece3;
+    --accent: #c8522a;
+    --accent2: #3a6b5e;
+    --gold: #d4a843;
+    --muted: #7a7469;
+    --border: #ddd8ce;
+    --card: #ffffff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Be Vietnam Pro', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(250,248,244,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 2.5rem; height: 60px;
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem; color: var(--accent);
+    letter-spacing: 0.02em;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    text-decoration: none; color: var(--muted);
+    font-size: 0.82rem; font-weight: 500; letter-spacing: 0.06em;
+    text-transform: uppercase; transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+
+  /* ── HERO ── */
+  #home {
+    min-height: 100vh; padding-top: 60px;
+    display: grid; grid-template-columns: 1fr 1fr;
+    position: relative; overflow: hidden;
+  }
+  .hero-left {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 5rem 3rem 5rem 5rem;
+  }
+  .hero-tag {
+    display: inline-block;
+    font-size: 0.72rem; font-weight: 700; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--accent);
+    border: 1.5px solid var(--accent); padding: 0.3rem 0.9rem;
+    border-radius: 2px; margin-bottom: 2rem;
+    animation: fadeUp 0.6s ease both;
+  }
+  .hero-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 5vw, 4.5rem);
+    line-height: 1.1; margin-bottom: 1.2rem;
+    animation: fadeUp 0.6s 0.1s ease both;
+  }
+  .hero-name em { font-style: italic; color: var(--accent); }
+  .hero-sub {
+    font-size: 1rem; color: var(--muted); line-height: 1.7;
+    max-width: 420px; margin-bottom: 2.5rem;
+    animation: fadeUp 0.6s 0.2s ease both;
+  }
+  .hero-meta {
+    display: flex; flex-direction: column; gap: 0.6rem;
+    animation: fadeUp 0.6s 0.3s ease both;
+  }
+  .hero-meta span {
+    font-size: 0.85rem; color: var(--muted);
+    display: flex; align-items: center; gap: 0.6rem;
+  }
+  .hero-meta strong { color: var(--ink); }
+  .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
+
+  .hero-right {
+    background: var(--cream);
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 3rem;
+    position: relative;
+    border-left: 1px solid var(--border);
+  }
+  .hero-skills-title {
+    font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--muted); margin-bottom: 1.2rem;
+  }
+  .skill-chips { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 3rem; }
+  .chip {
+    font-size: 0.78rem; font-weight: 500;
+    background: var(--card); border: 1px solid var(--border);
+    padding: 0.4rem 0.9rem; border-radius: 100px;
+    color: var(--ink); transition: all .2s;
+    animation: fadeUp 0.5s ease both;
+  }
+  .chip:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .hero-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 8rem; font-weight: 700; color: var(--border);
+    position: absolute; top: 2rem; right: 2.5rem;
+    line-height: 1; user-select: none;
+  }
+  .scroll-hint {
+    position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 0.4rem;
+    font-size: 0.68rem; color: var(--muted); letter-spacing: 0.1em; text-transform: uppercase;
+    animation: bounce 2s infinite;
+  }
+  .scroll-hint::after {
+    content: ''; width: 1px; height: 40px; background: var(--muted);
+  }
+
+  /* ── SECTION COMMON ── */
+  section { padding: 6rem 5rem; }
+  .section-header { margin-bottom: 3.5rem; }
+  .section-label {
+    font-size: 0.7rem; font-weight: 700; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--accent); margin-bottom: 0.8rem;
+    display: flex; align-items: center; gap: 0.6rem;
+  }
+  .section-label::before { content: ''; width: 24px; height: 1.5px; background: var(--accent); }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 3vw, 2.8rem); line-height: 1.2;
+  }
+  .section-desc { color: var(--muted); line-height: 1.7; max-width: 540px; margin-top: 0.8rem; font-size: 0.95rem; }
+
+  /* ── GOALS ── */
+  #about { background: var(--ink); color: var(--paper); }
+  #about .section-label { color: var(--gold); }
+  #about .section-label::before { background: var(--gold); }
+  #about .section-title { color: var(--paper); }
+  #about .section-desc { color: rgba(250,248,244,.6); }
+  .goals-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5px; background: rgba(255,255,255,.08); border: 1.5px solid rgba(255,255,255,.08); }
+  .goal-card {
+    background: var(--ink); padding: 2rem 1.8rem;
+    transition: background .2s;
+  }
+  .goal-card:hover { background: #1a1917; }
+  .goal-icon { font-size: 1.6rem; margin-bottom: 1rem; }
+  .goal-title { font-size: 0.85rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.7rem; }
+  .goal-text { font-size: 0.88rem; color: rgba(250,248,244,.7); line-height: 1.7; }
+
+  /* ── PROJECTS ── */
+  #projects { background: var(--paper); }
+  .projects-intro { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; margin-bottom: 4rem; }
+  .task-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.2rem; }
+  .task-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 4px; padding: 2rem;
+    transition: transform .2s, box-shadow .2s, border-color .2s;
+    position: relative; overflow: hidden;
+  }
+  .task-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: var(--accent); transform: scaleX(0); transform-origin: left;
+    transition: transform .3s;
+  }
+  .task-card:hover::before { transform: scaleX(1); }
+  .task-card:hover { transform: translateY(-3px); box-shadow: 0 12px 32px rgba(0,0,0,.08); border-color: var(--accent); }
+  .task-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem; color: var(--border); font-weight: 700;
+    line-height: 1; margin-bottom: 1rem;
+  }
+  .task-title { font-size: 0.95rem; font-weight: 700; margin-bottom: 0.5rem; color: var(--ink); }
+  .task-points {
+    display: inline-block; font-size: 0.68rem; font-weight: 700;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    background: var(--cream); color: var(--accent); border-radius: 2px;
+    padding: 0.2rem 0.6rem; margin-bottom: 0.8rem;
+  }
+  .task-desc { font-size: 0.83rem; color: var(--muted); line-height: 1.65; margin-bottom: 1.2rem; }
+  .task-requirements { list-style: none; }
+  .task-requirements li {
+    font-size: 0.8rem; color: var(--muted); padding: 0.3rem 0;
+    border-top: 1px solid var(--border); display: flex; gap: 0.5rem; align-items: flex-start;
+  }
+  .task-requirements li::before { content: '→'; color: var(--accent); font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+
+  /* ── MINH CHỨNG UPLOAD GUIDE ── */
+  .upload-guide {
+    margin-top: 2rem; background: var(--cream); border: 1px solid var(--border);
+    border-radius: 4px; padding: 1.8rem;
+  }
+  .upload-guide-title { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent2); margin-bottom: 1rem; }
+  .upload-steps { display: flex; flex-direction: column; gap: 0.8rem; }
+  .upload-step {
+    display: flex; gap: 1rem; align-items: flex-start;
+    font-size: 0.83rem; color: var(--muted); line-height: 1.6;
+  }
+  .step-num {
+    width: 22px; height: 22px; border-radius: 50%;
+    background: var(--accent2); color: #fff;
+    font-size: 0.68rem; font-weight: 700; display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; margin-top: 1px;
+  }
+  code {
+    font-family: 'Courier New', monospace;
+    background: rgba(0,0,0,.06); padding: 0.1rem 0.4rem;
+    border-radius: 2px; font-size: 0.78rem; color: var(--accent);
+  }
+
+  /* ── EMBED PLACEHOLDER ── */
+  .embed-box {
+    margin-top: 1.4rem; border: 2px dashed var(--border);
+    border-radius: 4px; padding: 2rem; text-align: center;
+    background: rgba(0,0,0,.02); cursor: pointer;
+    transition: border-color .2s, background .2s;
+  }
+  .embed-box:hover { border-color: var(--accent); background: rgba(200,82,42,.03); }
+  .embed-box-icon { font-size: 1.8rem; margin-bottom: 0.6rem; }
+  .embed-box-label { font-size: 0.78rem; color: var(--muted); font-weight: 500; }
+  .embed-box-hint { font-size: 0.72rem; color: var(--border); margin-top: 0.3rem; }
+
+  /* ── REFLECTION ── */
+  #reflection { background: var(--cream); }
+  .reflection-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5rem; }
+  .reflection-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 4px; padding: 2rem;
+  }
+  .reflection-icon { font-size: 1.4rem; margin-bottom: 1rem; }
+  .reflection-title { font-size: 0.82rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); margin-bottom: 0.6rem; }
+  .reflection-text { font-size: 0.85rem; color: var(--muted); line-height: 1.7; font-style: italic; }
+  .reflection-placeholder {
+    border: 2px dashed var(--border); border-radius: 3px; padding: 1.2rem;
+    margin-top: 1rem; font-size: 0.78rem; color: var(--border);
+    text-align: center; line-height: 1.5;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink); color: rgba(250,248,244,.4);
+    text-align: center; padding: 2.5rem;
+    font-size: 0.78rem; letter-spacing: 0.06em;
+    border-top: 1px solid rgba(255,255,255,.06);
+  }
+  footer strong { color: var(--paper); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes bounce {
+    0%,100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(-8px); }
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    #home { grid-template-columns: 1fr; }
+    .hero-right { border-left: none; border-top: 1px solid var(--border); }
+    .hero-left { padding: 4rem 2rem 3rem; }
+    .goals-grid { grid-template-columns: 1fr; }
+    .projects-intro { grid-template-columns: 1fr; gap: 2rem; }
+    .task-grid { grid-template-columns: 1fr; }
+    .reflection-grid { grid-template-columns: 1fr; }
+    section { padding: 4rem 2rem; }
+    nav { padding: 0 1.5rem; }
+    .nav-links { gap: 1.2rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav>
+  <div class="nav-logo">Portfolio · Kỹ Năng Số</div>
+  <ul class="nav-links">
+    <li><a href="#home">Trang chủ</a></li>
+    <li><a href="#about">Mục tiêu</a></li>
+    <li><a href="#projects">Dự án</a></li>
+    <li><a href="#reflection">Tổng kết</a></li>
+  </ul>
+</nav>
+
+<!-- ══════════════════════════════════════════
+     TRANG 1 – GIỚI THIỆU / TRANG CHỦ
+════════════════════════════════════════════ -->
+<section id="home">
+  <div class="hero-left">
+    <span class="hero-tag">📂 Portfolio Kỹ Năng Số</span>
+    <h1 class="hero-name">
+      Xin chào, tôi là<br>
+      <em>[Họ và Tên]</em>
+    </h1>
+    <p class="hero-sub">
+      Sinh viên ngành <strong>[Tên ngành]</strong> – đam mê khám phá công nghệ số, AI và sáng tạo nội dung. Portfolio này ghi lại hành trình phát triển kỹ năng số của tôi.
+    </p>
+    <div class="hero-meta">
+      <span><span class="dot"></span> <strong>Ngành học:</strong>&nbsp; [Tên ngành / Khoa]</span>
+      <span><span class="dot"></span> <strong>Trường:</strong>&nbsp; [Tên trường]</span>
+      <span><span class="dot"></span> <strong>Sở thích:</strong>&nbsp; [VD: Đọc sách, Nhiếp ảnh, Lập trình…]</span>
+      <span><span class="dot"></span> <strong>Email:</strong>&nbsp; <a href="mailto:email@example.com" style="color:var(--accent)">email@example.com</a></span>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-number">6</div>
+    <div class="hero-skills-title">Kỹ năng số đã học trong dự án</div>
+    <div class="skill-chips">
+      <span class="chip">📁 Quản lý tệp</span>
+      <span class="chip">🔍 Tìm kiếm thông tin</span>
+      <span class="chip">✍️ Prompt Engineering</span>
+      <span class="chip">🤝 Hợp tác trực tuyến</span>
+      <span class="chip">🎨 Sáng tạo với AI</span>
+      <span class="chip">⚖️ AI có trách nhiệm</span>
+    </div>
+  </div>
+  <div class="scroll-hint">Cuộn xuống</div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     TRANG 2 – MỤC TIÊU & ĐỊNH HƯỚNG
+════════════════════════════════════════════ -->
+<section id="about">
+  <div class="section-header">
+    <div class="section-label">Mục tiêu</div>
+    <h2 class="section-title">Định hướng &amp; Phát triển bản thân</h2>
+    <p class="section-desc">Chia sẻ hành trình học tập và những gì tôi hướng tới trong tương lai.</p>
+  </div>
+  <div class="goals-grid">
+    <div class="goal-card">
+      <div class="goal-icon">🎯</div>
+      <div class="goal-title">Mục tiêu học tập</div>
+      <p class="goal-text">
+        <!-- ✏️ HƯỚNG DẪN: Thay thế đoạn văn này bằng mục tiêu học tập thực tế của bạn -->
+        [Viết 2–3 câu về mục tiêu học tập cụ thể trong học kỳ / năm học. Ví dụ: nắm vững kỹ năng tìm kiếm thông tin, sử dụng AI hiệu quả, v.v.]
+      </p>
+    </div>
+    <div class="goal-card">
+      <div class="goal-icon">🚀</div>
+      <div class="goal-title">Định hướng nghề nghiệp</div>
+      <p class="goal-text">
+        <!-- ✏️ HƯỚNG DẪN: Mô tả định hướng nghề nghiệp sau khi tốt nghiệp -->
+        [Mô tả nghề nghiệp / lĩnh vực bạn muốn theo đuổi và lý do tại sao kỹ năng số lại quan trọng với bạn.]
+      </p>
+    </div>
+    <div class="goal-card">
+      <div class="goal-icon">💡</div>
+      <div class="goal-title">Điều tôi học được</div>
+      <p class="goal-text">
+        <!-- ✏️ HƯỚNG DẪN: Tóm tắt điều ấn tượng nhất bạn học được -->
+        [Chia sẻ một kỹ năng số hoặc tư duy mới mà bạn có được qua dự án này và bạn sẽ áp dụng ra sao.]
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     TRANG 3 – CÁC NHIỆM VỤ / DỰ ÁN
+════════════════════════════════════════════ -->
+<section id="projects">
+  <div class="projects-intro">
+    <div class="section-header" style="margin-bottom:0">
+      <div class="section-label">Nhiệm vụ học tập</div>
+      <h2 class="section-title">6 Dự án Kỹ năng Số</h2>
+      <p class="section-desc">Mỗi nhiệm vụ ghi lại một kỹ năng cụ thể cùng minh chứng thực tế. Nhấn vào từng thẻ để xem hướng dẫn chèn bài tập.</p>
+    </div>
+    <div class="upload-guide">
+      <div class="upload-guide-title">📌 Hướng dẫn chung – Chèn minh chứng</div>
+      <div class="upload-steps">
+        <div class="upload-step"><span class="step-num">1</span>Với <strong>ảnh chụp màn hình</strong>: dùng thẻ <code>&lt;img src="anh.png" alt="mô tả"&gt;</code> và upload file ảnh cùng thư mục với file HTML.</div>
+        <div class="upload-step"><span class="step-num">2</span>Với <strong>Google Drive / Slides</strong>: vào Drive → Chia sẻ → Nhúng → Copy <code>&lt;iframe&gt;</code> và dán vào trang.</div>
+        <div class="upload-step"><span class="step-num">3</span>Với <strong>PDF</strong>: dùng <code>&lt;iframe src="file.pdf"&gt;&lt;/iframe&gt;</code> hoặc <code>&lt;embed src="..."&gt;</code>.</div>
+        <div class="upload-step"><span class="step-num">4</span>Với <strong>video YouTube</strong>: Chia sẻ → Nhúng → Copy <code>&lt;iframe&gt;</code> từ YouTube.</div>
+        <div class="upload-step"><span class="step-num">5</span>Nếu dùng <strong>Google Sites</strong>: dùng chức năng <em>Chèn &gt; Hình ảnh / Nhúng</em> trực tiếp trên giao diện kéo-thả.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="task-grid">
+
+    <!-- NHIỆM VỤ 1 -->
+    <div class="task-card">
+      <div class="task-number">01</div>
+      <div class="task-points">1 điểm</div>
+      <div class="task-title">📁 Quản lý tệp và thư mục</div>
+      <p class="task-desc">Xây dựng hệ thống thư mục khoa học, nhất quán và có quy tắc đặt tên rõ ràng.</p>
+      <ul class="task-requirements">
+        <li>Chèn ảnh chụp cấu trúc thư mục đã tổ chức</li>
+        <li>Giải thích quy tắc đặt tên và lý do lựa chọn</li>
+        <li>Mô tả tư duy tổ chức dữ liệu của bạn</li>
+      </ul>
+      <!-- ✏️ CHÈN MINH CHỨNG BÊN DƯỚI -->
+      <div class="embed-box" onclick="this.innerHTML='<p style=\'font-size:.8rem;color:var(--accent2)\'>✅ Đã chèn minh chứng!</p>'">
+        <div class="embed-box-icon">🖼️</div>
+        <div class="embed-box-label">Chèn ảnh chụp màn hình cấu trúc thư mục</div>
+        <div class="embed-box-hint">Thay thế ô này bằng: &lt;img src="thuMuc.png" alt="Cấu trúc thư mục"&gt;</div>
+      </div>
+      <!-- VÍ DỤ CODE: <img src="task1_thuMuc.png" alt="Cấu trúc thư mục" style="width:100%;border-radius:4px;margin-top:1rem"> -->
+    </div>
+
+    <!-- NHIỆM VỤ 2 -->
+    <div class="task-card">
+      <div class="task-number">02</div>
+      <div class="task-points">1 điểm</div>
+      <div class="task-title">🔍 Tìm kiếm &amp; đánh giá thông tin</div>
+      <p class="task-desc">Sử dụng linh hoạt các toán tử tìm kiếm nâng cao và đánh giá độ tin cậy nguồn thông tin.</p>
+      <ul class="task-requirements">
+        <li>Minh chứng dùng ≥ 4 toán tử: <code>site:</code> <code>filetype:</code> <code>" "</code> <code>-</code></li>
+        <li>Phân tích nguồn tin: độ tin cậy, thiên kiến, ngày đăng</li>
+        <li>Trình bày chiến lược tìm kiếm tối ưu</li>
+      </ul>
+      <div class="embed-box">
+        <div class="embed-box-icon">📸</div>
+        <div class="embed-box-label">Chèn ảnh chụp kết quả tìm kiếm với toán tử</div>
+        <div class="embed-box-hint">&lt;img src="task2_search.png" alt="Kết quả tìm kiếm"&gt;</div>
+      </div>
+    </div>
+
+    <!-- NHIỆM VỤ 3 -->
+    <div class="task-card">
+      <div class="task-number">03</div>
+      <div class="task-points">1 điểm</div>
+      <div class="task-title">✍️ Viết Prompt hiệu quả</div>
+      <p class="task-desc">So sánh Prompt cơ bản và Prompt được tối ưu theo kỹ thuật Prompt Engineering.</p>
+      <ul class="task-requirements">
+        <li>Hiển thị Prompt gốc vs. Prompt cải tiến song song</li>
+        <li>Giải thích: vai trò, bối cảnh, yêu cầu cụ thể</li>
+        <li>Phân tích sự khác biệt ở kết quả AI trả về</li>
+      </ul>
+      <div class="embed-box">
+        <div class="embed-box-icon">🤖</div>
+        <div class="embed-box-label">Chèn ảnh / bảng so sánh Prompt trước – sau</div>
+        <div class="embed-box-hint">Có thể dùng bảng HTML hoặc &lt;img src="task3_prompt.png"&gt;</div>
+      </div>
+    </div>
+
+    <!-- NHIỆM VỤ 4 -->
+    <div class="task-card">
+      <div class="task-number">04</div>
+      <div class="task-points">1 điểm</div>
+      <div class="task-title">🤝 Hợp tác trực tuyến</div>
+      <p class="task-desc">Sử dụng công cụ quản lý dự án nhóm để phân công, theo dõi tiến độ hiệu quả.</p>
+      <ul class="task-requirements">
+        <li>Chèn ảnh chụp Trello / Notion / Teams đã dùng</li>
+        <li>Mô tả cách phân công và theo dõi tiến độ</li>
+        <li>Nêu cách tối ưu quy trình làm việc nhóm</li>
+      </ul>
+      <div class="embed-box">
+        <div class="embed-box-icon">📋</div>
+        <div class="embed-box-label">Chèn ảnh công cụ quản lý dự án nhóm</div>
+        <div class="embed-box-hint">&lt;img src="task4_trello.png" alt="Bảng Trello của nhóm"&gt;</div>
+      </div>
+    </div>
+
+    <!-- NHIỆM VỤ 5 -->
+    <div class="task-card">
+      <div class="task-number">05</div>
+      <div class="task-points">1 điểm</div>
+      <div class="task-title">🎨 Sáng tạo nội dung với AI</div>
+      <p class="task-desc">Tạo ra sản phẩm nội dung số chuyên nghiệp với sự hỗ trợ của các công cụ AI.</p>
+      <ul class="task-requirements">
+        <li>Nhúng hoặc liên kết sản phẩm: hình ảnh / video / bài viết</li>
+        <li>Mô tả quy trình từng bước tạo ra sản phẩm</li>
+        <li>Giải thích cách tận dụng AI để nâng cao chất lượng</li>
+      </ul>
+      <div class="embed-box">
+        <div class="embed-box-icon">🎬</div>
+        <div class="embed-box-label">Nhúng video YouTube hoặc chèn hình ảnh AI tạo ra</div>
+        <div class="embed-box-hint">&lt;iframe width="100%" src="https://www.youtube.com/embed/VIDEO_ID"&gt;&lt;/iframe&gt;</div>
+      </div>
+    </div>
+
+    <!-- NHIỆM VỤ 6 -->
+    <div class="task-card">
+      <div class="task-number">06</div>
+      <div class="task-points">1 điểm</div>
+      <div class="task-title">⚖️ AI có trách nhiệm</div>
+      <p class="task-desc">Xây dựng bộ nguyên tắc cá nhân và phân tích tư duy phản biện về đạo đức AI.</p>
+      <ul class="task-requirements">
+        <li>Trình bày ≥ 5–7 nguyên tắc sử dụng AI có trách nhiệm</li>
+        <li>Phân tích thách thức đạo đức trong học tập &amp; nghiên cứu</li>
+        <li>Đề xuất giải pháp cụ thể và khả thi</li>
+      </ul>
+      <div class="embed-box">
+        <div class="embed-box-icon">📄</div>
+        <div class="embed-box-label">Chèn infographic / PDF bộ nguyên tắc AI</div>
+        <div class="embed-box-hint">&lt;iframe src="task6_nguyen_tac.pdf" width="100%" height="400"&gt;&lt;/iframe&gt;</div>
+      </div>
+    </div>
+
+  </div><!-- /.task-grid -->
+</section>
+
+<!-- ══════════════════════════════════════════
+     TRANG 4 – TỔNG KẾT & ĐÁNH GIÁ BẢN THÂN
+════════════════════════════════════════════ -->
+<section id="reflection">
+  <div class="section-header">
+    <div class="section-label">Tổng kết</div>
+    <h2 class="section-title">Đánh giá &amp; Trưởng thành</h2>
+    <p class="section-desc">Nhìn lại hành trình, những gì đã học và bài học rút ra từ khó khăn.</p>
+  </div>
+  <div class="reflection-grid">
+    <div class="reflection-card">
+      <div class="reflection-icon">💬</div>
+      <div class="reflection-title">Trải nghiệm &amp; Cảm xúc</div>
+      <p class="reflection-text">Chia sẻ cảm xúc và điều tâm đắc nhất trong quá trình thực hiện dự án.</p>
+      <div class="reflection-placeholder">
+        <!-- ✏️ HƯỚNG DẪN: Xóa placeholder và viết nội dung thật của bạn vào đây -->
+        ✏️ Viết 3–5 câu chia sẻ cảm xúc thực tế của bạn khi hoàn thành dự án này. Điều gì khiến bạn tự hào nhất?
+      </div>
+    </div>
+    <div class="reflection-card">
+      <div class="reflection-icon">📈</div>
+      <div class="reflection-title">Kiến thức &amp; Kỹ năng đã học</div>
+      <p class="reflection-text">Phân tích sâu kiến thức/kỹ năng nào sẽ áp dụng vào tương lai.</p>
+      <div class="reflection-placeholder">
+        ✏️ Liệt kê 3 kỹ năng số quan trọng nhất bạn tiếp thu được và kế hoạch áp dụng cụ thể ra sao trong học tập / công việc.
+      </div>
+    </div>
+    <div class="reflection-card">
+      <div class="reflection-icon">🔧</div>
+      <div class="reflection-title">Thách thức &amp; Bài học</div>
+      <p class="reflection-text">Những khó khăn đã gặp phải và bài học kinh nghiệm quý giá rút ra.</p>
+      <div class="reflection-placeholder">
+        ✏️ Nêu 2–3 thách thức cụ thể bạn đã đối mặt và giải thích bạn đã vượt qua chúng như thế nào.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  Portfolio Kỹ Năng Số · <strong>[Họ và Tên]</strong> · <strong>[Tên trường]</strong> · 2024–2025
+  <br><br>
+  <span style="font-size:.7rem;opacity:.5">Được tạo với HTML &amp; CSS thuần · Lưu dưới dạng PDF để nộp bài</span>
+</footer>
+
+</body>
+</html>
